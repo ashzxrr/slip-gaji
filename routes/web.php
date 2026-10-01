@@ -1,16 +1,15 @@
 <?php
-use App\Http\Controllers\{
-    DashboardController,
-    KaryawanController,
-    PeriodeController,
-    SlipGajiController,
-    ProfileAdminController
-};
 
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Karyawan\AuthController as PortalAuthController;
 use App\Http\Controllers\Karyawan\DashboardController as PortalDashboardController;
+use App\Http\Controllers\Karyawan\NotifikasiController;
 use App\Http\Controllers\Karyawan\PortalSlipController;
 use App\Http\Controllers\Karyawan\ProfileController as PortalProfileController;
+use App\Http\Controllers\KaryawanController;
+use App\Http\Controllers\PeriodeController;
+use App\Http\Controllers\ProfileAdminController;
+use App\Http\Controllers\SlipGajiController;
 use Illuminate\Support\Facades\Route;
 
 // Auth routes (dari Breeze)
@@ -46,6 +45,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/preview/{slip}', [SlipGajiController::class, 'preview'])->name('preview');
         Route::post('/kirim/{slip}', [SlipGajiController::class, 'kirim'])->name('kirim');
         Route::post('/kirim-semua', [SlipGajiController::class, 'kirimSemua'])->name('kirimSemua');
+        Route::post('/approve-all', [SlipGajiController::class, 'approveAll'])->name('approveAll');
+        Route::post('/{slip}/approve', [SlipGajiController::class, 'approve'])->name('approve');
         Route::post('/salin', [SlipGajiController::class, 'salinDariSebelumnya'])->name('salin');
     });
 
@@ -83,13 +84,13 @@ Route::prefix('portal')->name('portal.')->group(function () {
         // Change password routes must be excluded from the redirect, so we register them here as well
         Route::get('/change-password', [PortalProfileController::class, 'showChangePassword'])->name('password.change');
         Route::post('/change-password', [PortalProfileController::class, 'changePassword'])->name('password.update');
-        
+
         // Notifikasi
-        Route::prefix('notifikasi')->name('notifikasi.')->group(function() {
-            Route::get('/', [\App\Http\Controllers\Karyawan\NotifikasiController::class, 'index'])->name('index');
-            Route::post('/{notifikasi}/read', [\App\Http\Controllers\Karyawan\NotifikasiController::class, 'markAsRead'])->name('read');
-            Route::post('/read-all', [\App\Http\Controllers\Karyawan\NotifikasiController::class, 'markAllAsRead'])->name('readAll');
-            Route::delete('/{notifikasi}', [\App\Http\Controllers\Karyawan\NotifikasiController::class, 'destroy'])->name('destroy');
+        Route::prefix('notifikasi')->name('notifikasi.')->group(function () {
+            Route::get('/', [NotifikasiController::class, 'index'])->name('index');
+            Route::post('/{notifikasi}/read', [NotifikasiController::class, 'markAsRead'])->name('read');
+            Route::post('/read-all', [NotifikasiController::class, 'markAllAsRead'])->name('readAll');
+            Route::delete('/{notifikasi}', [NotifikasiController::class, 'destroy'])->name('destroy');
         });
     });
 

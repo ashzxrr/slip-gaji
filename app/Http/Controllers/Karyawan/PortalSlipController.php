@@ -11,7 +11,7 @@ class PortalSlipController extends Controller
     {
         $karyawan = session_karyawan();
 
-        if ($slip->karyawan_id !== $karyawan->id) {
+        if ($slip->karyawan_id !== $karyawan->id || $slip->status !== 'approved') {
             abort(403);
         }
 

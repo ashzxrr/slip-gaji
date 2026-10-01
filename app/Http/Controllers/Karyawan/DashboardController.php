@@ -1,9 +1,9 @@
 <?php
+
 namespace App\Http\Controllers\Karyawan;
 
 use App\Http\Controllers\Controller;
-use App\Models\{GajiPeriode, SlipGaji};
-use Illuminate\Support\Facades\Session;
+use App\Models\SlipGaji;
 use Barryvdh\DomPDF\Facade\Pdf;
 
 class DashboardController extends Controller
@@ -12,6 +12,7 @@ class DashboardController extends Controller
     {
         $karyawan = session_karyawan();
         $slips = SlipGaji::where('karyawan_id', $karyawan->id)
+            ->approved()
             ->with('periode')
             ->latest()
             ->get();
@@ -24,7 +25,7 @@ class DashboardController extends Controller
         $karyawan = session_karyawan();
 
         // Pastikan slip milik karyawan yang login
-        if ($slip->karyawan_id !== $karyawan->id) {
+        if ($slip->karyawan_id !== $karyawan->id || $slip->status !== 'approved') {
             abort(403);
         }
 
@@ -33,7 +34,7 @@ class DashboardController extends Controller
             ->setPaper('a4', 'portrait');
 
         $namaFormatted = str_replace(' ', '', $slip->karyawan->nama);
-        $filename = 'Slip-' . $namaFormatted . '-' . $slip->karyawan->nip . '.pdf';
+        $filename = 'Slip-'.$namaFormatted.'-'.$slip->karyawan->nip.'.pdf';
 
         return $pdf->download($filename);
     }

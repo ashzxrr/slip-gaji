@@ -15,18 +15,26 @@
             <i class="fa fa-copy"></i> Salin dari Bulan Lalu
         </button>
     </form>
+    <form method="POST" action="{{ route('periode.slip.approveAll', $periode) }}"
+          onsubmit="return confirm('Setujui semua slip draft dalam periode ini?')">
+        @csrf
+        <button class="bg-green-700 text-white px-5 py-2 rounded-lg text-sm hover:bg-green-800 flex items-center gap-2 disabled:opacity-50 shadow-md transition-all"
+                {{ $stats['draft'] === 0 ? 'disabled' : '' }}>
+            <i class="fa fa-check"></i> Approve Semua
+        </button>
+    </form>
     <form method="POST" action="{{ route('periode.slip.kirimSemua', $periode) }}"
           onsubmit="return confirm('Kirim semua slip ke Email? Proses ini memakan beberapa menit.')">
         @csrf
         <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-5 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 disabled:opacity-50 shadow-md transition-all"
-                {{ $slips->isEmpty() ? 'disabled' : '' }}>
+                {{ $slips->where('status', 'approved')->isEmpty() ? 'disabled' : '' }}>
             <i class="fa fa-paper-plane"></i> Kirim Semua ke Email
         </button>
     </form>
 </div>
 
 {{-- Stats --}}
-<div class="grid grid-cols-4 gap-3 mb-6">
+<div class="grid grid-cols-5 gap-3 mb-6">
     <div class="bg-white rounded-xl border border-emerald-100 shadow-sm px-4 py-3 text-center">
         <p class="text-2xl font-bold text-gray-700">{{ $stats['total'] }}</p>
         <p class="text-xs text-gray-400 mt-1">Total Slip</p>
@@ -34,6 +42,10 @@
     <div class="bg-emerald-100 rounded-xl border border-emerald-200 shadow-sm px-4 py-3 text-center">
         <p class="text-2xl font-bold text-emerald-800">{{ $stats['terkirim'] }}</p>
         <p class="text-xs text-gray-400 mt-1">Terkirim</p>
+    </div>
+    <div class="bg-yellow-100 rounded-xl border border-yellow-200 shadow-sm px-4 py-3 text-center">
+        <p class="text-2xl font-bold text-yellow-800">{{ $stats['draft'] }}</p>
+        <p class="text-xs text-gray-400 mt-1">Draft</p>
     </div>
     <div class="bg-red-100 rounded-xl border border-red-200 shadow-sm px-4 py-3 text-center">
         <p class="text-2xl font-bold text-red-800">{{ $stats['gagal'] }}</p>
@@ -93,6 +105,7 @@
                 <th class="px-4 py-3 text-right">Total Penghasilan</th>
                 <th class="px-4 py-3 text-right">Total Potongan</th>
                 <th class="px-4 py-3 text-right">Gaji Diterima</th>
+                <th class="px-4 py-3 text-center">Status Slip</th>
                 <th class="px-4 py-3 text-center">Status WA</th>
                 <th class="px-4 py-3 text-center">Aksi</th>
             </tr>
@@ -115,6 +128,13 @@
                     Rp {{ number_format($slip->gaji_diterima, 0, ',', '.') }}
                 </td>
                 <td class="px-4 py-3 text-center">
+                    @if($slip->status === 'approved')
+                        <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full">Approved</span>
+                    @else
+                        <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 rounded-full">Draft</span>
+                    @endif
+                </td>
+                <td class="px-4 py-3 text-center">
                     @if($slip->status_kirim === 'terkirim')
                         <span class="bg-emerald-100 text-emerald-800 text-xs px-2 py-1 rounded-full">✅ Terkirim</span>
                     @elseif($slip->status_kirim === 'gagal')
@@ -134,20 +154,30 @@
                            class="text-gray-600 text-xs px-2 py-1 border border-gray-200 rounded hover:bg-gray-50 shadow-sm transition-colors">
                             PDF
                         </a>
-                        <form method="POST"
-                              action="{{ route('periode.slip.kirim', [$periode, $slip]) }}"
-                              onsubmit="return confirm('Kirim slip ke WA {{ $slip->karyawan->nama }}?')">
+                        @if($slip->status === 'draft')
+                        <form method="POST" action="{{ route('periode.slip.approve', [$periode, $slip]) }}">
                             @csrf
-                            <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-xs px-2 py-1 rounded hover:from-emerald-600 hover:to-emerald-700 shadow-sm transition-all">
-                                <i class="fa fa-whatsapp"></i> Kirim
+                            <button class="bg-green-700 text-white text-xs px-2 py-1 rounded hover:bg-green-800 shadow-sm transition-colors">
+                                <i class="fa fa-check"></i> Approve
                             </button>
                         </form>
+                        @endif
+                        @if($slip->status === 'approved')
+                            <form method="POST"
+                                  action="{{ route('periode.slip.kirim', [$periode, $slip]) }}"
+                                  onsubmit="return confirm('Kirim slip ke WA {{ $slip->karyawan->nama }}?')">
+                                @csrf
+                                <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white text-xs px-2 py-1 rounded hover:from-emerald-600 hover:to-emerald-700 shadow-sm transition-all">
+                                    <i class="fa fa-whatsapp"></i> Kirim
+                                </button>
+                            </form>
+                        @endif
                     </div>
                 </td>
             </tr>
             @empty
             <tr>
-                <td colspan="7" class="text-center py-10 text-gray-400">
+                <td colspan="8" class="text-center py-10 text-gray-400">
                     Belum ada slip gaji untuk periode ini
                 </td>
             </tr>
