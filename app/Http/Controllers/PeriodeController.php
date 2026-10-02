@@ -9,6 +9,9 @@ class PeriodeController extends Controller
     public function index()
     {
         $periodes = GajiPeriode::latest()->paginate(10);
+
+        $periodes->each->syncStatusFromSlips();
+
         return view('periode.index', compact('periodes'));
     }
 

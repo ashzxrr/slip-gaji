@@ -71,6 +71,8 @@ class SlipGajiController extends Controller
             ])
         );
 
+        $periode->syncStatusFromSlips();
+
         return redirect()->route('periode.slip.index', $periode)
             ->with('success', 'Gaji '.$karyawan->nama.' berhasil disimpan');
     }
@@ -185,6 +187,7 @@ class SlipGajiController extends Controller
         }
 
         $slip->update(['status' => 'approved']);
+        $periode->syncStatusFromSlips();
 
         return back()->with('success', 'Slip gaji berhasil disetujui.');
     }
@@ -192,6 +195,7 @@ class SlipGajiController extends Controller
     public function approveAll(GajiPeriode $periode)
     {
         $approved = $periode->slipGaji()->draft()->update(['status' => 'approved']);
+        $periode->syncStatusFromSlips();
 
         return back()->with('success', "{$approved} slip gaji berhasil disetujui.");
     }
