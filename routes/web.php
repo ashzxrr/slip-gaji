@@ -76,6 +76,8 @@ Route::prefix('portal')->name('portal.')->group(function () {
     Route::middleware(['portal.auth', 'must.change.password'])->group(function () {
         Route::get('/dashboard', [PortalDashboardController::class, 'index'])->name('dashboard');
         Route::get('/slip', [PortalDashboardController::class, 'index'])->name('slip.index');
+        Route::get('/rekap-slip', [PortalDashboardController::class, 'recap'])->name('slip.recap');
+        Route::get('/rekap-slip/download', [PortalDashboardController::class, 'downloadRecap'])->name('slip.recap.download');
         Route::get('/slip/{slip}', [PortalSlipController::class, 'show'])->name('slip.show');
         Route::get('/slip/{slip}/download', [PortalDashboardController::class, 'downloadSlip'])->name('slip.download');
         Route::get('/profile', [PortalProfileController::class, 'edit'])->name('profile');

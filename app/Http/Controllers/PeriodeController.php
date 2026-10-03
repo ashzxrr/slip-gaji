@@ -10,7 +10,7 @@ class PeriodeController extends Controller
     {
         $periodes = GajiPeriode::latest()->paginate(10);
 
-        $periodes->each->syncStatusFromSlips();
+        $periodes->getCollection()->each->syncStatusFromSlips();
 
         return view('periode.index', compact('periodes'));
     }

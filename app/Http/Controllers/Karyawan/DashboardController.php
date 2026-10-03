@@ -38,4 +38,34 @@ class DashboardController extends Controller
 
         return $pdf->download($filename);
     }
+
+    public function recap()
+    {
+        $karyawan = session_karyawan();
+        $slips = $this->approvedSlips($karyawan->id);
+
+        return view('karyawan-portal.rekap', compact('karyawan', 'slips'));
+    }
+
+    public function downloadRecap()
+    {
+        $karyawan = session_karyawan();
+        $slips = $this->approvedSlips($karyawan->id);
+
+        $pdf = Pdf::loadView('pdf.rekap-slip-template', compact('karyawan', 'slips'))
+            ->setPaper('a4', 'portrait');
+
+        $namaFormatted = str_replace(' ', '', $karyawan->nama);
+
+        return $pdf->download("Rekap-Slip-{$namaFormatted}-{$karyawan->nip}.pdf");
+    }
+
+    private function approvedSlips(int $karyawanId)
+    {
+        return SlipGaji::where('karyawan_id', $karyawanId)
+            ->approved()
+            ->with('periode')
+            ->latest()
+            ->get();
+    }
 }

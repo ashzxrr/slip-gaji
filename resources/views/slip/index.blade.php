@@ -34,26 +34,26 @@
 </div>
 
 {{-- Stats --}}
-<div class="grid grid-cols-5 gap-3 mb-6">
-    <div class="bg-white rounded-xl border border-emerald-100 shadow-sm px-4 py-3 text-center">
-        <p class="text-2xl font-bold text-gray-700">{{ $stats['total'] }}</p>
-        <p class="text-xs text-gray-400 mt-1">Total Slip</p>
+<div class="flex flex-wrap gap-3 mb-6">
+    <div class="flex flex-1 items-center gap-3 min-w-48 rounded-xl border border-gray-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-600"><i class="fa fa-file-text"></i></span>
+        <div><p class="text-xs text-gray-400">Total Slip</p><p class="text-xl font-bold text-gray-700">{{ $stats['total'] }}</p></div>
     </div>
-    <div class="bg-emerald-100 rounded-xl border border-emerald-200 shadow-sm px-4 py-3 text-center">
-        <p class="text-2xl font-bold text-emerald-800">{{ $stats['terkirim'] }}</p>
-        <p class="text-xs text-gray-400 mt-1">Terkirim</p>
+    <div class="flex flex-1 items-center gap-3 min-w-48 rounded-xl border border-emerald-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-100 text-emerald-600"><i class="fa fa-check-circle"></i></span>
+        <div><p class="text-xs text-gray-400">Terkirim</p><p class="text-xl font-bold text-emerald-700">{{ $stats['terkirim'] }}</p></div>
     </div>
-    <div class="bg-yellow-100 rounded-xl border border-yellow-200 shadow-sm px-4 py-3 text-center">
-        <p class="text-2xl font-bold text-yellow-800">{{ $stats['draft'] }}</p>
-        <p class="text-xs text-gray-400 mt-1">Draft</p>
+    <div class="flex flex-1 items-center gap-3 min-w-48 rounded-xl border border-yellow-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-yellow-100 text-yellow-600"><i class="fa fa-pencil"></i></span>
+        <div><p class="text-xs text-gray-400">Draft</p><p class="text-xl font-bold text-yellow-700">{{ $stats['draft'] }}</p></div>
     </div>
-    <div class="bg-red-100 rounded-xl border border-red-200 shadow-sm px-4 py-3 text-center">
-        <p class="text-2xl font-bold text-red-800">{{ $stats['gagal'] }}</p>
-        <p class="text-xs text-gray-400 mt-1">Gagal</p>
+    <div class="flex flex-1 items-center gap-3 min-w-48 rounded-xl border border-red-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-red-100 text-red-600"><i class="fa fa-times-circle"></i></span>
+        <div><p class="text-xs text-gray-400">Gagal</p><p class="text-xl font-bold text-red-700">{{ $stats['gagal'] }}</p></div>
     </div>
-    <div class="bg-yellow-100 rounded-xl border border-yellow-200 shadow-sm px-4 py-3 text-center">
-        <p class="text-2xl font-bold text-yellow-800">{{ $stats['pending'] }}</p>
-        <p class="text-xs text-gray-400 mt-1">Pending</p>
+    <div class="flex flex-1 items-center gap-3 min-w-48 rounded-xl border border-amber-100 bg-white px-4 py-3 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:shadow-md">
+        <span class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-100 text-amber-600"><i class="fa fa-clock-o"></i></span>
+        <div><p class="text-xs text-gray-400">Pending</p><p class="text-xl font-bold text-amber-700">{{ $stats['pending'] }}</p></div>
     </div>
 </div>
 
@@ -106,7 +106,7 @@
                 <th class="px-4 py-3 text-right">Total Potongan</th>
                 <th class="px-4 py-3 text-right">Gaji Diterima</th>
                 <th class="px-4 py-3 text-center">Status Slip</th>
-                <th class="px-4 py-3 text-center">Status WA</th>
+                <th class="px-4 py-3 text-center">Status Email</th>
                 <th class="px-4 py-3 text-center">Aksi</th>
             </tr>
         </thead>
