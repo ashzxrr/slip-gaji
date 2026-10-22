@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Exports\SlipGajiTemplateExport;
+use App\Imports\SlipGajiImport;
 use App\Mail\SlipGajiNotifMail;
 use App\Models\GajiPeriode;
 use App\Models\Karyawan;
@@ -11,6 +13,7 @@ use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\URL;
+use Maatwebsite\Excel\Facades\Excel;
 
 class SlipGajiController extends Controller
 {
@@ -30,6 +33,41 @@ class SlipGajiController extends Controller
         ];
 
         return view('slip.index', compact('periode', 'slips', 'belumInput', 'stats'));
+    }
+
+    public function downloadTemplate()
+    {
+        return Excel::download(new SlipGajiTemplateExport, 'Template_Slip_Gaji.xlsx');
+    }
+
+    public function uploadExcel(Request $request, GajiPeriode $periode)
+    {
+        $request->validate([
+            'file' => ['required', 'file', 'mimes:xlsx,xls', 'max:2048'],
+        ]);
+
+        $import = new SlipGajiImport($periode);
+        Excel::import($import, $request->file('file'));
+
+        if (! $import->hasNipColumn) {
+            return back()->with('error', 'Kolom NIP tidak ditemukan. Gunakan template atau pastikan file memiliki kolom NIP.');
+        }
+
+        if ($import->imported === 0 && $import->skipped === []) {
+            return back()->with('error', 'Tidak ada baris dengan NIP yang bisa diimpor. Periksa kembali isi file Excel.');
+        }
+
+        $periode->syncStatusFromSlips();
+
+        $messages = $import->imported > 0
+            ? ['upload_success' => "{$import->imported} slip gaji berhasil diimpor."]
+            : ['error' => 'Tidak ada NIP di file yang cocok dengan data karyawan. Periksa daftar NIP yang dilewati.'];
+
+        if ($import->skipped !== []) {
+            $messages['upload_skipped'] = $import->skipped;
+        }
+
+        return back()->with($messages);
     }
 
     public function create(GajiPeriode $periode, Karyawan $karyawan)

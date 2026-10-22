@@ -40,6 +40,8 @@ Route::middleware('auth')->group(function () {
     // Slip Gaji
     Route::prefix('periode/{periode}/slip')->name('periode.slip.')->group(function () {
         Route::get('/', [SlipGajiController::class, 'index'])->name('index');
+        Route::get('/template', [SlipGajiController::class, 'downloadTemplate'])->name('template');
+        Route::post('/upload', [SlipGajiController::class, 'uploadExcel'])->name('upload');
         Route::get('/input/{karyawan}', [SlipGajiController::class, 'create'])->name('create');
         Route::post('/input/{karyawan}', [SlipGajiController::class, 'store'])->name('store');
         Route::get('/preview/{slip}', [SlipGajiController::class, 'preview'])->name('preview');

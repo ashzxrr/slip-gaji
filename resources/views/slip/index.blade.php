@@ -2,36 +2,64 @@
 @section('title', 'Slip Gaji — ' . $periode->label)
 
 @section('content')
-<div class="flex flex-wrap justify-between items-center mb-5 gap-3">
-    <div>
+<div class="mb-5 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+    <div class="shrink-0">
         <a href="{{ route('periode.index') }}"
            class="text-sm text-gray-500 hover:text-gray-700">← Periode</a>
         <h2 class="font-bold text-gray-800 text-xl mt-1">{{ $periode->label }}</h2>
     </div>
-    <form method="POST" action="{{ route('periode.slip.salin', $periode) }}"
-          onsubmit="return confirm('Salin data gaji dari periode sebelumnya? Data yang sudah ada tidak akan tertimpa.')">
-        @csrf
-        <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-5 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 shadow-md transition-all">
-            <i class="fa fa-copy"></i> Salin dari Bulan Lalu
-        </button>
-    </form>
-    <form method="POST" action="{{ route('periode.slip.approveAll', $periode) }}"
-          onsubmit="return confirm('Setujui semua slip draft dalam periode ini?')">
-        @csrf
-        <button class="bg-green-700 text-white px-5 py-2 rounded-lg text-sm hover:bg-green-800 flex items-center gap-2 disabled:opacity-50 shadow-md transition-all"
-                {{ $stats['draft'] === 0 ? 'disabled' : '' }}>
-            <i class="fa fa-check"></i> Approve Semua
-        </button>
-    </form>
-    <form method="POST" action="{{ route('periode.slip.kirimSemua', $periode) }}"
-          onsubmit="return confirm('Kirim semua slip ke Email? Proses ini memakan beberapa menit.')">
-        @csrf
-        <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-5 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 disabled:opacity-50 shadow-md transition-all"
-                {{ $slips->where('status', 'approved')->isEmpty() ? 'disabled' : '' }}>
-            <i class="fa fa-paper-plane"></i> Kirim Semua ke Email
-        </button>
-    </form>
+    <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 xl:flex xl:flex-wrap xl:justify-end">
+        <form method="POST" action="{{ route('periode.slip.salin', $periode) }}"
+              onsubmit="return confirm('Salin data gaji dari periode sebelumnya? Data yang sudah ada tidak akan tertimpa.')">
+            @csrf
+            <button class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-emerald-200 bg-white px-4 text-sm font-medium text-emerald-800 transition-colors hover:bg-emerald-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 xl:w-auto">
+                <i class="fa fa-copy"></i> Salin dari Bulan Lalu
+            </button>
+        </form>
+        <form method="POST" action="{{ route('periode.slip.upload', $periode) }}" enctype="multipart/form-data"
+              class="flex min-w-0 items-center gap-2 sm:col-span-2 xl:col-span-1 xl:w-auto">
+            @csrf
+            <input type="file" id="uploadFile" name="file" accept=".xlsx,.xls" required class="peer sr-only">
+            <label for="uploadFile"
+                   class="inline-flex h-10 min-w-0 flex-1 cursor-pointer items-center gap-2 rounded-lg border border-emerald-200 bg-white px-3 text-sm text-emerald-800 transition-colors hover:bg-emerald-50 peer-focus-visible:ring-2 peer-focus-visible:ring-emerald-500 xl:w-44 xl:flex-none">
+                <i class="fa fa-file-excel-o shrink-0"></i>
+                <span id="uploadFileName" class="truncate">Pilih File Excel</span>
+            </label>
+            <button class="inline-flex h-10 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-green-700 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2">
+                <i class="fa fa-upload"></i> Upload Excel
+            </button>
+        </form>
+        <form method="POST" action="{{ route('periode.slip.approveAll', $periode) }}"
+              onsubmit="return confirm('Setujui semua slip draft dalam periode ini?')">
+            @csrf
+            <button class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-green-700 px-4 text-sm font-medium text-white transition-colors hover:bg-green-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 xl:w-auto"
+                    {{ $stats['draft'] === 0 ? 'disabled' : '' }}>
+                <i class="fa fa-check"></i> Approve Semua
+            </button>
+        </form>
+        <form method="POST" action="{{ route('periode.slip.kirimSemua', $periode) }}"
+              onsubmit="return confirm('Kirim semua slip ke Email? Proses ini memakan beberapa menit.')">
+            @csrf
+            <button class="inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-lg bg-emerald-600 px-4 text-sm font-medium text-white transition-colors hover:bg-emerald-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 xl:w-auto"
+                    {{ $slips->where('status', 'approved')->isEmpty() ? 'disabled' : '' }}>
+                <i class="fa fa-paper-plane"></i> Kirim Semua ke Email
+            </button>
+        </form>
+    </div>
 </div>
+
+@if(session('upload_success'))
+<div class="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+    {{ session('upload_success') }}
+</div>
+@endif
+
+@if(session('upload_skipped'))
+<div class="mb-5 rounded-lg border border-yellow-200 bg-yellow-50 px-4 py-3 text-sm text-yellow-800">
+    <span class="font-semibold">NIP tidak ditemukan, dilewati:</span>
+    {{ implode(', ', session('upload_skipped')) }}
+</div>
+@endif
 
 {{-- Stats --}}
 <div class="flex flex-wrap gap-3 mb-6">
@@ -473,6 +501,14 @@ function resetFields() {
 
 document.addEventListener('DOMContentLoaded', function() {
     initRupiahInputs();
+
+    const uploadFile = document.getElementById('uploadFile');
+    const uploadFileName = document.getElementById('uploadFileName');
+    if (uploadFile && uploadFileName) {
+        uploadFile.addEventListener('change', function() {
+            uploadFileName.textContent = this.files[0]?.name || 'Pilih File Excel';
+        });
+    }
 });
 </script>
 
