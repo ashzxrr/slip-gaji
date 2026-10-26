@@ -87,12 +87,12 @@
 
 {{-- Belum Input --}}
 @if($belumInput->count() > 0)
-<div class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
-    <p class="text-sm font-semibold text-yellow-800 mb-3">
+<details open class="bg-yellow-50 border border-yellow-200 rounded-xl p-4 mb-6">
+    <summary class="cursor-pointer select-none text-sm font-semibold text-yellow-800">
         <i class="fa fa-exclamation-triangle"></i>
         {{ $belumInput->count() }} karyawan belum diinput gajinya:
-    </p>
-    <div class="flex flex-wrap gap-2">
+    </summary>
+    <div class="flex flex-wrap gap-2 mt-3">
         @foreach($belumInput as $k)
         <button onclick="openModal({{ $k->id }}, '{{ $k->nama }}', '{{ $k->jabatan }}', '{{ $k->nip }}')"
                 class="bg-yellow-100 hover:bg-yellow-200 text-yellow-800 text-xs px-3 py-1.5
@@ -101,7 +101,7 @@
         </button>
         @endforeach
     </div>
-</div>
+</details>
 @endif
 {{-- Search Slip --}}
 <div class="px-4 py-3 border-b">
