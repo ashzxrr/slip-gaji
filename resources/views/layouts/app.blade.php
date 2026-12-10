@@ -38,29 +38,36 @@
                 </div>
                 <div>
                     <h1 class="font-bold text-lg leading-tight text-white">PT Walet Abdillah Jabli</h1>
-                    <p class="text-emerald-200 text-xs mt-1">Sistem Slip Gaji</p>
+                    <p class="text-emerald-200 text-xs mt-1">
+                        {{ auth()->user()->role === 'adminc' ? 'Manajemen Karyawan' : 'Sistem Slip Gaji' }}
+                    </p>
                 </div>
             </div>
         </div>
 
         <nav class="flex-1 p-4 space-y-1">
+            @if(auth()->user()->role !== 'adminc')
             <a href="{{ route('dashboard') }}"
                class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-all duration-200
                       {{ request()->routeIs('dashboard') ? 'bg-white/20 text-white ring-1 ring-white/20' : 'hover:bg-white/10 hover:text-white' }}">
                 <i class="fa fa-home w-4"></i> Dashboard
             </a>
-            <a href="{{ route('karyawan.index') }}"
+            @endif
+            <a href="{{ route(auth()->user()->role === 'adminc' ? 'adminc.karyawan.index' : 'karyawan.index') }}"
                class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-all duration-200
-                      {{ request()->routeIs('karyawan.*') ? 'bg-white/20 text-white ring-1 ring-white/20' : 'hover:bg-white/10 hover:text-white' }}">
+                      {{ request()->routeIs('karyawan.*', 'adminc.karyawan.*') ? 'bg-white/20 text-white ring-1 ring-white/20' : 'hover:bg-white/10 hover:text-white' }}">
                 <i class="fa fa-users w-4"></i> Data Karyawan
             </a>
+            @if(auth()->user()->role !== 'adminc')
             <a href="{{ route('periode.index') }}"
                class="flex items-center gap-3 px-4 py-2.5 rounded-lg text-sm transition-all duration-200
                       {{ request()->routeIs('periode.*') ? 'bg-white/20 text-white ring-1 ring-white/20' : 'hover:bg-white/10 hover:text-white' }}">
                 <i class="fa fa-calendar w-4"></i> Periode & Slip Gaji
             </a>
+            @endif
         </nav>
        <div class="p-4 border-t border-white/20">
+    @if(auth()->user()->role !== 'adminc')
     <a href="{{ route('admin.profile') }}"
        class="flex items-center gap-3 mb-3 p-2 rounded-xl hover:bg-white/15 transition-all">
         <div class="bg-white/30 border border-white/40 rounded-full w-9 h-9 flex items-center 
@@ -74,6 +81,7 @@
             </p>
         </div>
     </a>
+    @endif
     <form method="POST" action="{{ route('logout') }}">
         @csrf
         <button class="w-full flex items-center gap-2 px-3 py-2 rounded-xl

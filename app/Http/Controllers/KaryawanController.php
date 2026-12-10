@@ -23,13 +23,16 @@ class KaryawanController extends Controller
         }
 
         $karyawan = $query->orderBy($sort, $direction)->paginate(15);
+        $routePrefix = $this->routePrefix();
 
-        return view('karyawan.index', compact('karyawan', 'search', 'sort', 'direction'));
+        return view('karyawan.index', compact('karyawan', 'search', 'sort', 'direction', 'routePrefix'));
     }
 
     public function create()
     {
-        return view('karyawan.create');
+        $routePrefix = $this->routePrefix();
+
+        return view('karyawan.create', compact('routePrefix'));
     }
 
 public function store(Request $request)
@@ -50,12 +53,14 @@ public function store(Request $request)
         'must_change_password' => true,
     ]);
 
-    return redirect()->route('karyawan.index')
+    return redirect()->route($this->routePrefix().'.index')
         ->with('success', 'Karyawan berhasil ditambahkan.');
 }
     public function edit(Karyawan $karyawan)
     {
-        return view('karyawan.edit', compact('karyawan'));
+        $routePrefix = $this->routePrefix();
+
+        return view('karyawan.edit', compact('karyawan', 'routePrefix'));
     }
 
 public function update(Request $request, Karyawan $karyawan)
@@ -78,7 +83,7 @@ public function update(Request $request, Karyawan $karyawan)
             : $karyawan->password,
     ]);
 
-    return redirect()->route('karyawan.index')
+    return redirect()->route($this->routePrefix().'.index')
         ->with('success', 'Data karyawan diperbarui');
 }
 
@@ -86,6 +91,11 @@ public function update(Request $request, Karyawan $karyawan)
     {
         $karyawan->delete();
         return back()->with('success', 'Karyawan berhasil dihapus');
+    }
+
+    private function routePrefix(): string
+    {
+        return request()->routeIs('adminc.*') ? 'adminc.karyawan' : 'karyawan';
     }
 
     public function kirimKredensial()

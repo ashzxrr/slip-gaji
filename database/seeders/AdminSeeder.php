@@ -13,6 +13,7 @@ class AdminSeeder extends Seeder
             'name'     => 'Admin HR',
             'email'    => 'admin@waleta.com',
             'password' => Hash::make('password123'),
+            'role'     => 'admin',
         ]);
     }
 }

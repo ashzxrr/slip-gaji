@@ -14,6 +14,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
         'portal.auth' => \App\Http\Middleware\KaryawanPortalAuth::class,
         'must.change.password' => \App\Http\Middleware\CheckMustChangePassword::class,
+        'admin.role' => \App\Http\Middleware\EnsureAdminRole::class,
     ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

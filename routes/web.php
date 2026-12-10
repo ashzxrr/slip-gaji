@@ -15,8 +15,8 @@ use Illuminate\Support\Facades\Route;
 // Auth routes (dari Breeze)
 require __DIR__.'/auth.php';
 
-// Protected routes
-Route::middleware('auth')->group(function () {
+// Main admin routes
+Route::middleware(['auth', 'admin.role:admin'])->group(function () {
 
     // Dashboard
     Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
@@ -61,6 +61,19 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/profile/change-password/otp', [ProfileAdminController::class, 'verifyChangePasswordOtp'])
         ->name('admin.profile.otp.verify');
+});
+
+// Employee-only admin dashboard
+Route::middleware(['auth', 'admin.role:adminc'])->prefix('adminc')->name('adminc.')->group(function () {
+    Route::get('/', fn () => redirect()->route('adminc.karyawan.index'))->name('dashboard');
+
+    Route::resource('karyawan', KaryawanController::class)->except(['show']);
+    Route::post('karyawan/{karyawan}/reset-password', [KaryawanController::class, 'resetPassword'])
+        ->name('karyawan.resetPassword');
+    Route::post('karyawan/kirim-kredensial', [KaryawanController::class, 'kirimKredensial'])
+        ->name('karyawan.kirimKredensial');
+    Route::post('karyawan/{karyawan}/kirim-kredensial', [KaryawanController::class, 'kirimKredensialKaryawan'])
+        ->name('karyawan.kirimKredensialKaryawan');
 });
 
 // Portal Karyawan

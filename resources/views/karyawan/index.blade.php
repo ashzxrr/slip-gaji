@@ -5,7 +5,7 @@
 
 <div class="flex justify-between items-center mb-5">
 <div class="flex gap-2">
-    <form method="POST" action="{{ route('karyawan.kirimKredensial') }}"
+    <form method="POST" action="{{ route($routePrefix . '.kirimKredensial') }}"
           onsubmit="return confirm('Kirim username & password ke semua karyawan via WhatsApp? Pastikan ini hanya dilakukan SEKALI!')">
         @csrf
         <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 shadow-md transition-all">
@@ -13,7 +13,7 @@
         </button>
     </form>
 
-    <a href="{{ route('karyawan.create') }}"
+    <a href="{{ route($routePrefix . '.create') }}"
        class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 shadow-md transition-all">
         <i class="fa fa-plus"></i> Tambah Karyawan
     </a>
@@ -22,14 +22,14 @@
 
 <!-- Search Form -->
 <div class="mb-5">
-    <form method="GET" action="{{ route('karyawan.index') }}" id="karyawan-search-form" class="space-y-2">
+    <form method="GET" action="{{ route($routePrefix . '.index') }}" id="karyawan-search-form" class="space-y-2">
         <label for="karyawan-search-input" class="text-gray-600 text-sm font-medium">Cari karyawan</label>
         <div class="flex gap-2 items-center">
             <input id="karyawan-search-input" type="text" name="search" placeholder="Cari nama, NIP, jabatan, atau departemen..." 
                    value="{{ $search ?? '' }}"
                    class="flex-1 px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:border-blue-500">
             @if($search)
-                <a href="{{ route('karyawan.index') }}" class="bg-gray-400 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-500 shadow-md transition-colors">
+                <a href="{{ route($routePrefix . '.index') }}" class="bg-gray-400 text-white px-4 py-2 rounded-lg text-sm hover:bg-gray-500 shadow-md transition-colors">
                     Reset
                 </a>
             @endif
@@ -73,7 +73,7 @@
             <tr>
                 <th class="px-4 py-3 text-left">#</th>
                 <th class="px-4 py-3 text-left">
-                    <a href="{{ route('karyawan.index', [...request()->query(), 'sort' => 'nama', 'direction' => $sort === 'nama' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
+                    <a href="{{ route($routePrefix . '.index', [...request()->query(), 'sort' => 'nama', 'direction' => $sort === 'nama' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
                        class="hover:text-emerald-700 flex items-center gap-1">
                         Nama
                         @if($sort === 'nama')
@@ -82,7 +82,7 @@
                     </a>
                 </th>
                 <th class="px-4 py-3 text-left">
-                    <a href="{{ route('karyawan.index', [...request()->query(), 'sort' => 'nip', 'direction' => $sort === 'nip' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
+                    <a href="{{ route($routePrefix . '.index', [...request()->query(), 'sort' => 'nip', 'direction' => $sort === 'nip' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
                        class="hover:text-emerald-700 flex items-center gap-1">
                         NIP
                         @if($sort === 'nip')
@@ -91,7 +91,7 @@
                     </a>
                 </th>
                 <th class="px-4 py-3 text-left">
-                    <a href="{{ route('karyawan.index', [...request()->query(), 'sort' => 'jabatan', 'direction' => $sort === 'jabatan' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
+                    <a href="{{ route($routePrefix . '.index', [...request()->query(), 'sort' => 'jabatan', 'direction' => $sort === 'jabatan' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
                        class="hover:text-emerald-700 flex items-center gap-1">
                         Jabatan
                         @if($sort === 'jabatan')
@@ -100,7 +100,7 @@
                     </a>
                 </th>
                 <th class="px-4 py-3 text-left">
-                    <a href="{{ route('karyawan.index', [...request()->query(), 'sort' => 'departemen', 'direction' => $sort === 'departemen' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
+                    <a href="{{ route($routePrefix . '.index', [...request()->query(), 'sort' => 'departemen', 'direction' => $sort === 'departemen' && $direction === 'asc' ? 'desc' : 'asc']) }}" 
                        class="hover:text-emerald-700 flex items-center gap-1">
                         Departemen
                         @if($sort === 'departemen')
@@ -134,7 +134,7 @@
                     @endif
                 </td>
                 <td class="px-4 py-3 text-center">
-                    <form method="POST" action="{{ route('karyawan.kirimKredensialKaryawan', $k) }}"
+                    <form method="POST" action="{{ route($routePrefix . '.kirimKredensialKaryawan', $k) }}"
                           onsubmit="return confirm('Kirim kredensial ke {{ $k->nama }} via WhatsApp?')">
                         @csrf
                         <button type="submit" class="text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-xs px-2 py-1 rounded inline-flex items-center gap-1 shadow-md transition-all">
@@ -144,15 +144,15 @@
                 </td>
                 <td class="px-4 py-3 text-center">
                     <div class="flex justify-center gap-2">
-                        <a href="{{ route('karyawan.edit', $k) }}"
+                        <a href="{{ route($routePrefix . '.edit', $k) }}"
                            class="text-emerald-600 hover:text-emerald-800 text-xs px-2 py-1 border border-emerald-200 rounded shadow-sm transition-colors">
                             Edit
                         </a>
-                        <form method="POST" action="{{ route('karyawan.resetPassword', $k) }}" onsubmit="return confirm('Reset password {{ $k->nama }} ke default karyawan123?')">
+                        <form method="POST" action="{{ route($routePrefix . '.resetPassword', $k) }}" onsubmit="return confirm('Reset password {{ $k->nama }} ke default karyawan123?')">
                             @csrf
                             <button type="submit" class="text-amber-600 text-xs px-2 py-1 rounded border border-amber-200 hover:bg-amber-50">Reset PW</button>
                         </form>
-                        <form method="POST" action="{{ route('karyawan.destroy', $k) }}"
+                        <form method="POST" action="{{ route($routePrefix . '.destroy', $k) }}"
                               onsubmit="return confirm('Hapus karyawan ini?')">
                             @csrf @method('DELETE')
                             <button class="text-red-600 hover:text-red-800 text-xs px-2 py-1 border border-red-200 rounded shadow-sm transition-colors">
