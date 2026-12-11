@@ -55,7 +55,7 @@
                 Silakan login ke portal karyawan untuk melihat rincian dan mengunduh slip gaji Anda:
             </p>
 
-            <a href="{{ route('portal.slip.show', $slip) }}" class="btn">
+            <a href="https://192.168.110.106/slip-gaji/public/portal/slip/{{ $slip->id }}" class="btn">
                 Lihat Slip Gaji Saya →
             </a>
 

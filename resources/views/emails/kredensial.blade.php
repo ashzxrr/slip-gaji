@@ -42,7 +42,7 @@
                 <p>🔑 <strong>Password:</strong> karyawan123</p>
             </div>
 
-            <a href="{{ route('portal.login') }}" class="btn">
+            <a href="https://192.168.110.106/slip-gaji/public/portal/login/" class="btn">
                 Login ke Portal →
             </a>
 
