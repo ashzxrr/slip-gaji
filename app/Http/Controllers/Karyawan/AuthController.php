@@ -91,7 +91,7 @@ class AuthController extends Controller
         Session::forget('otp_karyawan_id');
         Session::put('portal_karyawan_id', $karyawan->id);
 
-        return redirect()->route('portal.dashboard');
+        return redirect()->intended(route('portal.dashboard'));
     }
 
     public function logout()

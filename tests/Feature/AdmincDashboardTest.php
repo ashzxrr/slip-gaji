@@ -38,6 +38,9 @@ class AdmincDashboardTest extends TestCase
         $this->get(route('adminc.karyawan.index'))
             ->assertOk()
             ->assertSee('Tambah Karyawan')
+            ->assertSee('Kirim Kredensial ke Semua')
+            ->assertSee('melalui email')
+            ->assertDontSee('via WhatsApp')
             ->assertDontSee('Periode & Slip Gaji');
 
         $this->post(route('adminc.karyawan.store'), [

@@ -9,7 +9,7 @@ class KaryawanPortalAuth
     public function handle(Request $request, Closure $next)
     {
         if (!session()->has('portal_karyawan_id')) {
-            return redirect()->route('portal.login')
+            return redirect()->guest(route('portal.login'))
                 ->with('error', 'Silakan login terlebih dahulu.');
         }
 

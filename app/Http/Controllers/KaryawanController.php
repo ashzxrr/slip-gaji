@@ -119,7 +119,7 @@ public function update(Request $request, Karyawan $karyawan)
     }
 
     return back()->with('success', 
-        "Selesai! ✅ Terkirim: {$berhasil} | ❌ Gagal: {$gagal}"
+        "Selesai! ✅ Terkirim via email: {$berhasil} | ❌ Gagal: {$gagal}"
     );
 }
 

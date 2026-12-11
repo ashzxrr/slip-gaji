@@ -42,7 +42,7 @@
                 <p>🔑 <strong>Password:</strong> karyawan123</p>
             </div>
 
-            <a href="{{ config('app.url') }}" class="btn">
+            <a href="{{ route('portal.login') }}" class="btn">
                 Login ke Portal →
             </a>
 

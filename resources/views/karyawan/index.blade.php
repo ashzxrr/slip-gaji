@@ -6,10 +6,10 @@
 <div class="flex justify-between items-center mb-5">
 <div class="flex gap-2">
     <form method="POST" action="{{ route($routePrefix . '.kirimKredensial') }}"
-          onsubmit="return confirm('Kirim username & password ke semua karyawan via WhatsApp? Pastikan ini hanya dilakukan SEKALI!')">
+          onsubmit="return confirm('Kirim username & password ke semua karyawan melalui email? Pastikan ini hanya dilakukan SEKALI!')">
         @csrf
         <button class="bg-gradient-to-r from-emerald-500 to-emerald-600 text-white px-4 py-2 rounded-lg text-sm hover:from-emerald-600 hover:to-emerald-700 flex items-center gap-2 shadow-md transition-all">
-            <i class="fa fa-whatsapp"></i> Kirim Kredensial ke Semua
+            <i class="fa fa-envelope"></i> Kirim Kredensial ke Semua
         </button>
     </form>
 
@@ -135,7 +135,7 @@
                 </td>
                 <td class="px-4 py-3 text-center">
                     <form method="POST" action="{{ route($routePrefix . '.kirimKredensialKaryawan', $k) }}"
-                          onsubmit="return confirm('Kirim kredensial ke {{ $k->nama }} via WhatsApp?')">
+                          onsubmit="return confirm('Kirim kredensial ke {{ $k->nama }} melalui email?')">
                         @csrf
                         <button type="submit" class="text-white bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-xs px-2 py-1 rounded inline-flex items-center gap-1 shadow-md transition-all">
                             <i class="fa fa-paper-plane"></i> Kirim
