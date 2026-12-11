@@ -34,6 +34,12 @@ class AuthenticatedSessionController extends Controller
         // Immediately logout to avoid establishing full session before OTP verification
         Auth::logout();
 
+        if (! in_array($user->role, ['admin', 'adminc'], true)) {
+            return back()->withErrors([
+                'email' => 'Akun tidak memiliki role admin yang valid. Hubungi administrator.',
+            ]);
+        }
+
         // Store pending admin id and send OTP
         session(['admin_otp_user_id' => $user->id]);
 

@@ -49,6 +49,20 @@ class AdminOtpController extends Controller
         Auth::login($user);
         $request->session()->regenerate();
 
-        return redirect()->route($user->role === 'adminc' ? 'adminc.dashboard' : 'dashboard');
+        if ($user->role === 'admin') {
+            return redirect()->route('dashboard');
+        }
+
+        if ($user->role === 'adminc') {
+            return redirect()->route('adminc.dashboard');
+        }
+
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->withErrors([
+            'email' => 'Akun tidak memiliki role admin yang valid. Hubungi administrator.',
+        ]);
     }
 }
